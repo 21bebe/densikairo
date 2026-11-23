@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>電子工学Ⅰ 後期中間 対策アプリ</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-2: #eef2f9;
+    --text: #1b2234;
+    --muted: #5c667e;
+    --border: #dce3f0;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --accent: #ef4444;
+    --accent-soft: #fee2e2;
+    --success: #16a34a;
+    --success-soft: #dcfce7;
+    --warn: #d97706;
+    --warn-soft: #fef3c7;
+    --mask-bg: #e11d48;
+    --mask-text: transparent;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #283548;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --primary: #3b82f6;
+    --primary-hover: #60a5fa;
+    --accent: #f87171;
+    --accent-soft: rgba(239, 68, 68, 0.18);
+    --success: #4ade80;
+    --success-soft: rgba(34, 197, 94, 0.18);
+    --warn: #fbbf24;
+    --warn-soft: rgba(245, 158, 11, 0.18);
+    --mask-bg: #be123c;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 14px 18px 10px;
+  }
+
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .badge-title {
+    font-size: 0.72rem;
+    background: var(--primary);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+
+  .theme-btn {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), #10b981);
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .tab-btn {
+    border: none;
+    background: var(--surface-2);
+    color: var(--muted);
+    padding: 9px 4px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+  }
+
+  main {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 16px;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    align-items: center;
+  }
+
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .btn {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+
+  .btn:hover { opacity: 0.92; }
+  .btn:active { transform: scale(0.98); }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-danger { background: var(--accent); }
+  .btn-success { background: var(--success); }
+
+  /* Sheet Mode */
+  .section-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-title {
+    font-size: 1rem;
+    font-weight: 800;
+  }
+
+  .item-row {
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .item-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .item-meta {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+
+  .tag-hot { background: var(--accent-soft); color: var(--accent); }
+  .tag-next { background: var(--warn-soft); color: var(--warn); }
+  .tag-info { background: var(--surface-2); color: var(--muted); }
+
+  .item-text {
+    font-size: 0.95rem;
+  }
+
+  .cloze {
+    display: inline-block;
+    padding: 1px 8px;
+    margin: 0 2px;
+    border-radius: 6px;
+    font-weight: 800;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s;
+    border: 1.5px solid var(--mask-bg);
+    background: var(--mask-bg);
+    color: var(--mask-text);
+  }
+
+  .cloze.revealed {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: transparent;
+  }
+
+  /* Quiz Mode */
+  .quiz-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .quiz-q {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    line-height: 1.75;
+  }
+
+  .blank-slot {
+    display: inline-block;
+    min-width: 72px;
+    text-align: center;
+    border-bottom: 2.5px solid var(--primary);
+    color: var(--primary);
+    padding: 0 6px;
+    font-weight: 800;
+  }
+
+  .options {
+    display: grid;
+    gap: 10px;
+  }
+
+  .opt-btn {
+    text-align: left;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.15s;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--surface-2);
+  }
+
+  .opt-btn.correct {
+    border-color: var(--success);
+    background: var(--success-soft);
+    color: var(--success);
+  }
+
+  .opt-btn.wrong {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .opt-label {
+    font-size: 0.8rem;
+    font-weight: 800;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .feedback {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    display: none;
+  }
+
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--success-soft); border: 1px solid var(--success); }
+  .feedback.ng { background: var(--accent-soft); border: 1px solid var(--accent); }
+
+  .quiz-footer {
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Flashcard Mode */
+  .fc-wrap {
+    perspective: 1000px;
+    max-width: 580px;
+    margin: 10px auto 18px;
+  }
+
+  .fc-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    min-height: 240px;
+    padding: 28px 24px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.2s, border-color 0.2s;
+    position: relative;
+  }
+
+  .fc-card:hover { border-color: var(--primary); }
+
+  .fc-side-label {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--muted);
+    background: var(--surface-2);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .fc-chapter {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .fc-main {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-top: 14px;
+  }
+
+  .fc-sub {
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+
+  .fc-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  .fc-actions .btn { flex: 1; padding: 12px; font-size: 0.92rem; }
+
+  .result-card {
+    text-align: center;
+    padding: 30px 16px;
+  }
+
+  .score-big {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--primary);
+    margin: 10px 0;
+  }
+
+  .empty-msg {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px dashed var(--border);
+  }
+
+  /* PDF Viewer Mode */
+  .doc-groups {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .doc-group-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .doc-group-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .doc-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .viewer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .viewer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .viewer-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+  }
+
+  .viewer-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .pdf-frame {
+    width: 100%;
+    height: 75vh;
+    min-height: 520px;
+    border: none;
+    display: block;
+    background: #525659;
+  }
+
+  .pdf-frame.expanded {
+    height: 88vh;
+  }
+
+  .viewer-note {
+    padding: 8px 16px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="top-row">
+      <h1>⚡ 電子工学Ⅰ 後期中間対策 <span class="badge-title">4E 厳選</span></h1>
+      <button class="theme-btn" id="themeToggle">🌙 ダーク</button>
+    </div>
+    <div class="progress-wrap">
+      <span>習得率</span>
+      <div class="progress-bar"><div class="progress-fill" id="masteryFill"></div></div>
+      <span id="masteryText">0 / 0 (0%)</span>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="sheet">🔴 赤シート</button>
+      <button class="tab-btn" data-tab="quiz">📝 5択クイズ</button>
+      <button class="tab-btn" data-tab="cards">🃏 1問1答</button>
+      <button class="tab-btn" data-tab="docs">📚 過去問・資料</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1. 赤シート暗記 -->
+  <section id="panel-sheet" class="panel active">
+    <div class="controls" id="sheetFilters"></div>
+    <div class="controls">
+      <button class="btn btn-danger" id="hideAllBtn">🔴 すべて隠す</button>
+      <button class="btn btn-outline" id="showAllBtn">👀 すべて表示</button>
+      <span style="font-size:0.8rem; color:var(--muted);">※赤い枠をタップすると答えが見えます</span>
+    </div>
+    <div id="sheetContainer"></div>
+  </section>
+
+  <!-- 2. 本番形式 5択クイズ -->
+  <section id="panel-quiz" class="panel">
+    <div class="controls" id="quizModeControls">
+      <button class="chip active" data-qmode="hot">★超頻出（過去問＋ずらし）</button>
+      <button class="chip" data-qmode="all">全問ランダム</button>
+      <button class="chip" data-qmode="wrong">間違えた問題だけ</button>
+      <button class="chip" data-qmode="14">第14回</button>
+      <button class="chip" data-qmode="15">第15回</button>
+      <button class="chip" data-qmode="16">第16回</button>
+      <button class="chip" data-qmode="17">第17回</button>
+      <button class="chip" data-qmode="18">第18回</button>
+      <button class="chip" data-qmode="19">第19回(参考)</button>
+    </div>
+    <div id="quizArea"></div>
+  </section>
+
+  <!-- 3. フラッシュカード -->
+  <section id="panel-cards" class="panel">
+    <div class="controls" id="cardModeControls">
+      <button class="chip active" data-cmode="unmastered">まだ覚えてないカード</button>
+      <button class="chip" data-cmode="all">すべて</button>
+      <button class="chip" data-cmode="hot">★超頻出のみ</button>
+      <button class="btn btn-outline" id="resetMasteryBtn" style="margin-left:auto; padding:5px 10px; font-size:0.75rem;">進捗リセット</button>
+    </div>
+    <div id="cardArea"></div>
+  </section>
+
+  <!-- 4. 過去問・資料ビューア -->
+  <section id="panel-docs" class="panel">
+    <div class="doc-groups" id="docGroups"></div>
+    <div class="viewer-card">
+      <div class="viewer-bar">
+        <div class="viewer-title" id="viewerTitle">資料を選択してください</div>
+        <div class="viewer-actions">
+          <button class="btn btn-outline" id="toggleExpandBtn" style="padding:6px 12px; font-size:0.8rem;">↕ 高さを広げる</button>
+          <a class="btn" id="openNewTabBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none; padding:6px 12px; font-size:0.8rem;">🔗 別タブで開く</a>
+        </div>
+      </div>
+      <iframe id="pdfFrame" class="pdf-frame" title="PDFビューア"></iframe>
+      <div class="viewer-note">
+        ※ ブラウザやスマホでPDFが表示されない場合は、右上の「🔗 別タブで開く」を押すと直接開けます。
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const DATA = [
+  // ===== 第14回 半導体の歴史・個別デバイス・製造技術 =====
+  {
+    id: "14-1", ch: "14", chName: "第14回 半導体の歴史・製造技術", level: "hot",
+    badge: "★R5・R7両方出題",
+    sheet: "トランジスタがこの世に誕生したのは {{1947}} 年（12月23日）である。",
+    q: "トランジスタがこの世に誕生したのは（　）年である。",
+    ans: "1947", opts: ["1847", "1900", "1947", "1955", "1980"],
+    cardQ: "トランジスタが誕生した年は？", cardA: "1947年",
+    exp: "ベル研究所のバーディーン、ブラッテン、ショックレーらにより1947年に誕生。"
+  },
+  {
+    id: "14-2", ch: "14", chName: "第14回 半導体の歴史・製造技術", level: "hot",
+    badge: "★R7出題",
+    sheet: "Shockley半導体研究所が設立されたのは {{1955}} 年である（1957年フェアチャイルド社、1959年キルビーIC発明、1968年インテル設立）。",
+    q: "Shockley半導体研究所が設立されたのは（　）年である。",
+    ans: "1955", opts: ["1947", "1955", "1968", "1980", "1900"],
+    cardQ: "Shockley半導体研究所が設立された年は？", cardA: "1955年",
+    exp: "第2期（開拓の時代）の1955年にショックレー半導体研究所が設立された。"
+  },
+  {
+    id: "14-3", ch: "14", chName: "第14回 半導体の歴史・製造技術", level: "hot",
+    badge: "★R5・R7両方出題",
+    sheet: "MOSトランジスタのスケーリング則で、スケールが3年で {{4}} 倍になる法則を {{ムーア}} の法則という。",
+    q: "ムーアの法則とは、スケールが3年で（　）倍になる法則である。",
+    ans: "4", opts: ["2", "4", "10", "100", "10000"],
+    cardQ: "ムーアの法則：3年で何倍になる？", cardA: "4倍",
+    exp: "R5では「ムーア」、R7では「4」が穴埋めに出題。両方セットで暗記！"
+  },
+  {
+    id: "14-4", ch: "14", chName: "第14回 半導体の歴史・製造技術", level: "hot",
+    badge: "★R5・R7両方出題＋ずらし警戒",
+    sheet: "半導体製造の基礎技術は、{{ウェハ}} 技術、{{リソグラフィ}} 技術、{{エッチング}} 技術、{{成膜}} 技術、{{不純物導入}} 技術の5つである。",
+    q: "半導体製造の5大基礎技術は、ウェハ技術、リソグラフィ技術、（　）技術、成膜技術、不純物導入技術である。",
+    ans: "エッチング", opts: ["蒸着", "堆積", "エッチング", "表面解析", "配線"],
+    cardQ: "半導体製造の5大基礎技術を5つすべて言える？", cardA: "ウェハ / リソグラフィ / エッチング / 成膜 / 不純物導入",
+    exp: "R5・R7とも「エッチング」が出題。今年は「リソグラフィ」「成膜」「不純物導入」にずれる可能性も高い。"
+  },
+  {
+    id: "14-5", ch: "14", chName: "第14回 半導体の歴史・製造技術", level: "hot",
+    badge: "★R5出題（復活有力）",
+    sheet: "CMOSは、nチャネルとpチャネルトランジスタを直列に接続しON/OFF制御するため、{{低電力}} 化に適したデバイスである。",
+    q: "CMOSは（　）化に適したデバイスである。",
+    ans: "低電力", opts: ["低電力", "最小", "低コスト", "最大", "高エネルギー"],
+    cardQ: "CMOSは何に適したデバイス？", cardA: "低電力化",
+    exp: "第14回スライドp18の赤字強調ポイント。R5で出題されR7は未出題のため復活候補。"
+  },
+  {
+    id: "14-6", ch: "14", chName: "第14回 半導体の歴史・製造技術", level: "hot",
+    badge: "★R5出題（復活有力）",
+    sheet: "フラッシュメモリー（不揮発メモリー）は、{{絶縁膜中}} に電荷を注入・抽出して「1」と「0」の状態を記録する。",
+    q: "フラッシュメモリーは、（　）に電荷を注入・抽出して「1」と「0」の状態を記録する。",
+    ans: "絶縁膜中", opts: ["真空中", "液体中", "半導体膜", "金属電極", "絶縁膜中"],
+    cardQ: "フラッシュメモリーはどこに電荷を注入・抽出して記録する？", cardA: "絶縁膜中（浮遊ゲート周りの絶縁膜）",
+    exp: "第14回スライドp20。電源を切っても消えない不揮発メモリー。"
+  },
+  {
+    id: "14-7", ch: "14", chName: "第14回 半導体の歴史・製造技術", level: "next",
+    badge: "◎資料重要",
+    sheet: "リソグラフィは、マスクのパターンを半導体表面の感光材料（{{フォトレジスト}}）に転写・現像する技術である。",
+    q: "リソグラフィで半導体表面に塗布する感光材料を（　）という。",
+    ans: "フォトレジスト", opts: ["フォトレジスト", "プラズマシース", "モノシラン", "シリコン窒化膜", "キャリア"],
+    cardQ: "リソグラフィで使う感光材料の名称は？", cardA: "フォトレジスト",
+    exp: "第14回スライドp31。縮小投影露光法でパターンを転写する。"
+  },
+  {
+    id: "14-8", ch: "14", chName: "第14回 半導体の歴史・製造技術", level: "next",
+    badge: "◎資料重要",
+    sheet: "半導体への不純物導入法は、代表的に {{熱拡散法}} と {{イオン注入法}} に大別される。",
+    q: "半導体への不純物導入法は、代表的に熱拡散法と（　）に大別される。",
+    ans: "イオン注入法", opts: ["イオン注入法", "ウェット酸化法", "プラズマCVD法", "縮小投影露光法", "ゾーン精製法"],
+    cardQ: "半導体への不純物導入の2大手法は？", cardA: "熱拡散法 と イオン注入法",
+    exp: "第14回スライドp42。イオン注入法は量や深さを電気的に精密制御できる。"
+  },
+
+  // ===== 第15回 半導体の基礎物性 =====
+  {
+    id: "15-1", ch: "15", chName: "第15回 半導体の基礎物性", level: "hot",
+    badge: "★R5・R7両方出題",
+    sheet: "Si（シリコン）は原子番号 {{14}} である（Geは {{32}}、Cは6）。電子配置は 1s² 2s² 2p⁶ 3s² 3p²。",
+    q: "Siは原子番号（　）である。",
+    ans: "14", opts: ["12", "13", "14", "15", "32"],
+    cardQ: "SiとGeの原子番号は？", cardA: "Si = 14、Ge = 32",
+    exp: "R5・R7連続出題！K殻2・L殻8・M殻4で合計14（最外殻4個が価電子）。"
+  },
+  {
+    id: "15-2", ch: "15", chName: "第15回 半導体の基礎物性", level: "hot",
+    badge: "★R5・R7両方出題",
+    sheet: "Siの結晶は、4個の他の原子と互いに {{価電子}} を共有する {{共有}} 結合によって結合している。",
+    q: "Siの結晶は、4個の他の原子と互いに価電子を共有する（　）結合によって結合している。",
+    ans: "共有", opts: ["共有", "イオン", "金属", "水素", "分子"],
+    cardQ: "Si結晶は何を共有する何結合？", cardA: "価電子を共有する「共有結合」",
+    exp: "R5では「価電子」、R7では「共有」が問われた。どちらも鉄板。"
+  },
+  {
+    id: "15-3", ch: "15", chName: "第15回 半導体の基礎物性", level: "hot",
+    badge: "★R5出題（復活有力）",
+    sheet: "Siの結晶構造であるダイヤモンド構造は、{{面心立方}} の位置と立方体中の {{4}} 個の原子から構成される。",
+    q: "ダイヤモンド構造とは、（　）の位置と立方体中の4個の原子から構成される。",
+    ans: "面心立方", opts: ["体心立方", "六方最密", "面心立方", "体心六方", "面心六方"],
+    cardQ: "ダイヤモンド構造の構成は？", cardA: "面心立方の位置 ＋ 立方体中の4個の原子",
+    exp: "第15回スライドp8。R5問10でそのまま出題。"
+  },
+  {
+    id: "15-4", ch: "15", chName: "第15回 半導体の基礎物性", level: "hot",
+    badge: "★R5・R7両方出題",
+    sheet: "不純物を含まない純粋な半導体結晶を {{真性}} 半導体といい、電子と正孔は対をなして生成するので、電気伝導にあずかるキャリア数は等しい。",
+    q: "（　）半導体では、電子と正孔は対をなして生成するので、電気伝導にあずかるキャリアとして電子と正孔の数は等しい。",
+    ans: "真性", opts: ["不純物", "pn", "真性", "外因性", "良性"],
+    cardQ: "不純物を含まず、電子と正孔の数が等しい半導体は？", cardA: "真性半導体",
+    exp: "R5は定義、R7はキャリア数の説明から「真性」を問う形で2年連続出題。"
+  },
+  {
+    id: "15-5", ch: "15", chName: "第15回 半導体の基礎物性", level: "hot",
+    badge: "★R5・R7両方出題",
+    sheet: "伝導電子密度が正孔密度より高い外因性半導体を {{n}} 形半導体（Ⅴ族・{{ドナー}} を添加、多数キャリアは {{電子}}）という。",
+    q: "伝導電子密度が正孔密度より高い外因性半導体を（　）形半導体という。",
+    ans: "n", opts: ["p", "n", "アクセプタ", "ドナー", "不純物"],
+    cardQ: "n形半導体の不純物名・族・多数キャリアは？", cardA: "ドナー（Ⅴ族：P, As等）、多数キャリアは電子",
+    exp: "n＝Negative（電子が多い）。Ⅴ族のPやAsが電子を与えるドナーになる。"
+  },
+  {
+    id: "15-6", ch: "15", chName: "第15回 半導体の基礎物性", level: "hot",
+    badge: "★R5出題＋ずらし警戒",
+    sheet: "{{アクセプタ}}（Ⅲ族：B, Al等）は正孔伝導をもたらす不純物であり、これを添加すると多数キャリアが {{正孔}} の {{p}} 形半導体になる。",
+    q: "（　）は正孔伝導をもたらす不純物である。",
+    ans: "アクセプタ", opts: ["スピン", "ドナー", "エレクトロン", "ホール", "アクセプタ"],
+    cardQ: "p形半導体の不純物名・族・多数キャリアは？", cardA: "アクセプタ（Ⅲ族：B, Al等）、多数キャリアは正孔",
+    exp: "p＝Positive（正孔が多い）。「ドナー＝電子を与える」「アクセプタ＝正孔を与える」を逆にしないこと！"
+  },
+  {
+    id: "15-7", ch: "15", chName: "第15回 半導体の基礎物性", level: "next",
+    badge: "◎資料重要",
+    sheet: "不純物を半導体中に含ませることを {{ドーピング}} という。また半導体は温度の上昇とともに抵抗率ρが {{小さく}} なる（導体は大きくなる）。",
+    q: "不純物を半導体中に含ませることを（　）という。",
+    ans: "ドーピング", opts: ["ドーピング", "スケーリング", "エッチング", "リソグラフィ", "アニーリング"],
+    cardQ: "半導体は温度が上がると抵抗率はどうなる？", cardA: "小さくなる（熱でキャリアが増えるため）",
+    exp: "第15回p2, p15。導体は温度上昇で抵抗率が大きくなるのと対照的。"
+  },
+
+  // ===== 第16回 ディスクリート =====
+  {
+    id: "16-1", ch: "16", chName: "第16回 ディスクリート", level: "hot",
+    badge: "★R5・R7両方出題",
+    sheet: "半導体は、5G・ビッグデータ・AI・IoT・自動運転・ロボティクス・スマートシティ・DX等のデジタル社会を支える重要基盤であり、{{安全保障}} にも直結する死活的に重要な戦略技術である。",
+    q: "半導体は、5G・AI・IoT等のデジタル社会を支える重要基盤であり、（　）にも直結する死活的に重要な戦略技術である。",
+    ans: "安全保障", opts: ["安全保障", "義務教育", "地域産業", "エネルギー問題", "環境負荷"],
+    cardQ: "半導体はデジタル社会の重要基盤であり、何にも直結する戦略技術？", cardA: "安全保障",
+    exp: "R5・R7で文言一字一句同じ問題が連続出題！確実に得点源にしたい。"
+  },
+  {
+    id: "16-2", ch: "16", chName: "第16回 ディスクリート", level: "hot",
+    badge: "★R5・R7両方出題",
+    sheet: "ディスクリートとは、{{ダイオード}}、{{トランジスタ}}、{{サイリスタ}}、{{パワーデバイス}} といった個別半導体である。",
+    q: "ディスクリートとは、ダイオード、トランジスタ、（　）、パワーデバイスといった個別半導体である。",
+    ans: "サイリスタ", opts: ["アナログIC", "磁気センサ", "発光デバイス", "サイリスタ", "メモリ"],
+    cardQ: "ディスクリート（個別半導体）の4分類は？", cardA: "ダイオード / トランジスタ / サイリスタ / パワーデバイス",
+    exp: "R5・R7連続出題。今年は「パワーデバイス」等が抜かれるパターンも警戒。"
+  },
+  {
+    id: "16-3", ch: "16", chName: "第16回 ディスクリート", level: "hot",
+    badge: "★R5出題＋ずらし警戒",
+    sheet: "ダイオードの種類には、{{PN}} ダイオード、{{ショットキー}} ダイオード、{{ツェナー}} ダイオード、{{発光}} ダイオード（LED）などがある。",
+    q: "ダイオードの種類には、PNダイオード、ショットキーダイオード、（　）ダイオード、発光ダイオードなどがある。",
+    ans: "ツェナー", opts: ["FET", "ツェナー", "メタル", "カラー", "サウンド"],
+    cardQ: "ダイオードの4種類をすべて言える？", cardA: "PN / ショットキー / ツェナー / 発光（LED）",
+    exp: "R5出題。ショットキー＝金属半導体接合・低電圧降下、ツェナー＝逆電圧・降伏現象で定電圧。"
+  },
+  {
+    id: "16-4", ch: "16", chName: "第16回 ディスクリート", level: "hot",
+    badge: "★R5・R7両方出題",
+    sheet: "トランジスタは、NPN/PNPの {{バイポーラ}} トランジスタと、電界効果トランジスタ[FET]（{{J-FET}}、{{MOS-FET}}）を含む {{ユニポーラ}} トランジスタに分けられる。",
+    q: "電界効果トランジスタ[FET]は、トランジスタの種類として（　）トランジスタに含まれる。",
+    ans: "ユニポーラ", opts: ["NPN", "PNP", "バイポーラ", "ユニポーラ", "チャネル"],
+    cardQ: "FET（J-FET、MOS-FET）はバイポーラ？ユニポーラ？", cardA: "ユニポーラトランジスタ",
+    exp: "R5では「ユニポーラ」、R7では「MOS-FET」が出題。分類表（p16）は要暗記！"
+  },
+  {
+    id: "16-5", ch: "16", chName: "第16回 ディスクリート", level: "next",
+    badge: "◎まとめスライド重要",
+    sheet: "個別半導体の主な機能：ダイオードは {{整流}}（AC-DCコンバータ）、トランジスタは {{増幅}}（アンプ）、サイリスタは {{大電流}}（電流制御）。",
+    q: "第16回まとめより、ダイオード・トランジスタ・サイリスタの主な機能の正しい組み合わせはどれか。",
+    ans: "整流・増幅・大電流", opts: ["整流・増幅・大電流", "増幅・整流・発光", "発光・記憶・整流", "大電流・論理演算・増幅", "整流・記憶・大電流"],
+    cardQ: "ダイオード・トランジスタ・サイリスタの主な機能はそれぞれ何？", cardA: "ダイオード＝整流 / トランジスタ＝増幅 / サイリスタ＝大電流",
+    exp: "第16回p30「本日のまとめ」にそのまま箇条書きされており、課題No.16でも問われた重要箇所。"
+  },
+
+  // ===== 第17回 ミックスドシグナルデバイス =====
+  {
+    id: "17-1", ch: "17", chName: "第17回 ミックスドシグナルデバイス", level: "hot",
+    badge: "★R5・R7両方出題（穴埋めずらし最有力）",
+    sheet: "半導体の生産ラインは、{{設計}}、{{組立・評価}}、{{微細加工プロセス}} の3つに分けられる。",
+    q: "半導体の生産ラインは、設計、組立・評価、（　）に分けられる。",
+    ans: "微細加工プロセス", opts: ["微細加工プロセス", "営業・物流", "洗浄・切断", "描写・注入", "パッケージ販売"],
+    cardQ: "半導体の生産ラインの3区分は？", cardA: "設計 / 組立・評価 / 微細加工プロセス",
+    exp: "R5で「設計」、R7で「組立・評価」が出題済み！残る「微細加工プロセス」が今年最有力。"
+  },
+  {
+    id: "17-2", ch: "17", chName: "第17回 ミックスドシグナルデバイス", level: "hot",
+    badge: "★R5・R7両方出題",
+    sheet: "IoTエッジ部分では「センサ」「駆動デバイス」等の半導体デバイスが2025年度に世界で {{一兆}} 個の需要が見込まれている。",
+    q: "IoTエッジ部分では「センサ」「駆動デバイス」等の半導体デバイスが2025年度に世界で（　）個の需要が見込まれている。",
+    ans: "一兆", opts: ["限定数", "数千万", "数億", "一兆", "一京"],
+    cardQ: "2025年度のIoTエッジ半導体デバイスの世界需要見込みは？", cardA: "一兆個",
+    exp: "R5・R7でまったく同じ文言・同じ穴埋めで連続出題！"
+  },
+  {
+    id: "17-3", ch: "17", chName: "第17回 ミックスドシグナルデバイス", level: "hot",
+    badge: "★R5・R7両方出題",
+    sheet: "半導体システムブロックは個別に構成されていたが、近年では微細化＆複合化プロセスの開発で {{ワンチップ}} 及び {{ワンモジュール}} 化が可能となってきている。",
+    q: "半導体システムブロックは近年では微細化＆複合化プロセスの開発でワンチップ及び（　）化が可能となってきている。",
+    ans: "ワンモジュール", opts: ["マルチモジュール", "ワンモジュール", "ワンレイヤー", "マルチチップ", "マルチレイヤー"],
+    cardQ: "微細化＆複合化プロセスで可能になった2つの統合形態は？", cardA: "ワンチップ化 及び ワンモジュール化",
+    exp: "R5で「ワンチップ」、R7で「ワンモジュール」が出題。両方セットで暗記。"
+  },
+  {
+    id: "17-4", ch: "17", chName: "第17回 ミックスドシグナルデバイス", level: "next",
+    badge: "◎資料重要",
+    sheet: "ワンチップ上に集積する技術を {{SoC}}（System on Chip）、パッケージや基板上に複数チップを搭載する技術を {{SiP}}（System in Package）という。",
+    q: "シリコンモノリシックのワンチップ上に電子システムを集積する技術を（　）という。",
+    ans: "SoC", opts: ["SoC", "SiP", "RIE", "LED", "LiDAR"],
+    cardQ: "SoCとSiPの違いは？", cardA: "SoC＝ワンチップ化（System on Chip）、SiP＝ワンパッケージ化（System in Package）",
+    exp: "第17回スライドp12。課題No.17でも扱うミックスドシグナルの核となる用語。"
+  },
+  {
+    id: "17-5", ch: "17", chName: "第17回 ミックスドシグナルデバイス", level: "next",
+    badge: "◎資料重要",
+    sheet: "自然界のアナログ信号をセンサーで取り込み、{{ADコンバータ}} でデジタル化し、処理後に {{DAコンバータ}} でアナログに戻して駆動する。",
+    q: "自然界から取り込んだアナログデータを二値化（デジタル化）する回路ブロックを（　）という。",
+    ans: "ADコンバータ", opts: ["ADコンバータ", "DAコンバータ", "オペアンプ", "サイリスタ", "フォトレジスト"],
+    cardQ: "アナログ→デジタル変換は？デジタル→アナログ変換は？", cardA: "ADコンバータ / DAコンバータ",
+    exp: "第17回p5〜6、第18回p17でも登場する基本構成。"
+  },
+
+  // ===== 第18回 集積回路（IC） =====
+  {
+    id: "18-1", ch: "18", chName: "第18回 集積回路（IC）", level: "hot",
+    badge: "★R5・R7両方出題（穴埋めずらし警戒）",
+    sheet: "集積回路[IC]は、ひとつの {{シリコン半導体基板}} の上に {{トランジスタ}}、{{抵抗}}、{{コンデンサ}} などの機能を持つ素子を多数作り、まとめた {{電子部品}} のことである。",
+    q: "集積回路[IC]は、ひとつのシリコン半導体基板の上に（　）、抵抗[電気抵抗]、コンデンサなどの機能を持つ素子を多数作り、まとめた電子部品のことである。",
+    ans: "トランジスタ", opts: ["マザーボード", "コイル", "パワーデバイス", "トランジスタ", "ダイオード"],
+    cardQ: "ICはシリコン半導体基板の上にどんな素子をまとめた電子部品？", cardA: "トランジスタ、抵抗、コンデンサ",
+    exp: "R5で「電子部品」、R7で「トランジスタ」が出題。今年は「抵抗」「コンデンサ」「シリコン半導体基板」も要注意。"
+  },
+  {
+    id: "18-2", ch: "18", chName: "第18回 集積回路（IC）", level: "hot",
+    badge: "★R5・R7両方出題（穴埋めずらし最有力）",
+    sheet: "集積回路（IC）の種類には、{{アナログIC}}、{{ミックスドシグナル}}、{{ロジックIC}}、{{マイコン}}、{{メモリ}} などがある。",
+    q: "集積回路の種類には、アナログIC、ミックスドシグナル、ロジックIC、（　）、メモリなどがある。",
+    ans: "マイコン", opts: ["サイリスタ", "マイコン", "磁気センサ", "発光デバイス", "加速度センサ"],
+    cardQ: "集積回路（IC）の5種類をすべて言える？", cardA: "アナログIC / ミックスドシグナル / ロジックIC / マイコン / メモリ",
+    exp: "R5で「ロジックIC」、R7で「メモリ」が出題。残る「アナログIC」「ミックスドシグナル」「マイコン」が狙われやすい！"
+  },
+  {
+    id: "18-3", ch: "18", chName: "第18回 集積回路（IC）", level: "hot",
+    badge: "★R5・R7両方出題（穴埋めずらし最有力）",
+    sheet: "集積化がもたらしたもの（5つ）：{{小型化/軽量化}}、{{高性能化}}、{{高機能化}}、{{低消費電力化}}、{{コストダウン}}。",
+    q: "集積化がもたらしたものとして、小型化/軽量化、高性能化、高機能化、（　）、コストダウンがある。",
+    ans: "低消費電力化", opts: ["簡易化", "低消費電力化", "高速化", "低素子化", "ペーパーレス"],
+    cardQ: "集積化がもたらした5つのメリットは？", cardA: "小型化/軽量化、高性能化、高機能化、低消費電力化、コストダウン",
+    exp: "R5で「高機能化」、R7で「コストダウン」が出題。残る3つ（小型化/軽量化、高性能化、低消費電力化）は超有力！"
+  },
+  {
+    id: "18-4", ch: "18", chName: "第18回 集積回路（IC）", level: "next",
+    badge: "◎資料重要",
+    sheet: "デジタルICはトランジスタやダイオードの {{スイッチング}} 動作を利用し、アナログICはトランジスタの {{増幅}} 作用を利用する。",
+    q: "デジタルICはデジタル量を扱うため、トランジスタやダイオードの（　）動作を利用して論理演算を行う。",
+    ans: "スイッチング", opts: ["スイッチング", "増幅", "降伏", "熱拡散", "整流"],
+    cardQ: "デジタルICとアナログICが利用する動作の違いは？", cardA: "デジタルIC＝スイッチング動作 / アナログIC＝増幅作用",
+    exp: "第18回スライドp10の対比ポイント。"
+  },
+  {
+    id: "18-5", ch: "18", chName: "第18回 集積回路（IC）", level: "next",
+    badge: "◎資料重要",
+    sheet: "{{オペアンプ}}（OPamp）は2つの入力電圧の {{差}} を増幅して出力するアナログIC。またロジックICの論理演算の基礎には {{ブール代数}} がある。",
+    q: "オペアンプ(OPamp)は、2つの入力端子を持ち、その2つの入力電圧の（　）を増幅して出力するアナログICである。",
+    ans: "差", opts: ["差", "積", "商", "平均", "二乗"],
+    cardQ: "オペアンプの働きと、ロジックICの基礎となる代数は？", cardA: "2つの入力電圧の「差」を増幅 / ブール代数",
+    exp: "第18回スライドp11（オペアンプ）、p21（ブール代数：George Boole）。"
+  },
+
+  // ===== 第19回 半導体レーザー（R7のみ出題・参考） =====
+  {
+    id: "19-1", ch: "19", chName: "第19回 半導体レーザー（※R7参考）", level: "next",
+    badge: "※R7出題（範囲確認）",
+    sheet: "レーザー半導体の種類には、面発光タイプ、フレームタイプ、{{CAN}} タイプがある。",
+    q: "レーザー半導体の種類には、面発光タイプ、フレームタイプ、（　）タイプがある。",
+    ans: "CAN", opts: ["CAN", "表面凹凸", "点発光", "フラット", "直立"],
+    cardQ: "レーザー半導体の3タイプは？", cardA: "面発光タイプ / フレームタイプ / CANタイプ",
+    exp: "R7問18。今年の範囲に第19回が入る場合のために収録。"
+  },
+  {
+    id: "19-2", ch: "19", chName: "第19回 半導体レーザー（※R7参考）", level: "next",
+    badge: "※R7出題（範囲確認）",
+    sheet: "レーザー半導体とLEDの違いは、光の {{波長}} が揃って直進するのがレーザーである。",
+    q: "レーザー半導体とLEDの違いは、光の（　）が揃って直進するのがレーザーである。",
+    ans: "波長", opts: ["入射角", "輝度", "波長", "光度", "振動"],
+    cardQ: "レーザー半導体とLEDの違いは？", cardA: "光の「波長」が揃って直進するのがレーザー",
+    exp: "R7問19。LEDは様々な波長・方向に広がるが、レーザーは波長が揃って直進する。"
+  },
+  {
+    id: "19-3", ch: "19", chName: "第19回 半導体レーザー（※R7参考）", level: "next",
+    badge: "※R7出題（範囲確認）",
+    sheet: "レーザー半導体を用いたLiDARは、対象物の距離だけではなく、位置や {{速度}} まで正確に検知できる特徴を持つ。",
+    q: "レーザー半導体を用いたLiDARは、対象物の距離だけではなく、位置や（　）まで正確に検知できる特徴を持つ。",
+    ans: "速度", opts: ["形状", "波長", "温度", "音響", "速度"],
+    cardQ: "LiDARは対象物の距離・位置以外に何を正確に検知できる？", cardA: "速度",
+    exp: "R7問20。自動運転などで活躍する技術。"
+  }
+];
+
+// State with localStorage persistence
+const STORAGE_KEY = "elec_eng_midterm_v1";
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"mastered":[],"wrong":[],"theme":"light"}');
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  updateMasteryUI();
+}
+
+function updateMasteryUI() {
+  const total = DATA.length;
+  const done = state.mastered.length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById("masteryFill").style.width = pct + "%";
+  document.getElementById("masteryText").textContent = `${done} / ${total} (${pct}%)`;
+}
+
+// Theme
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("themeToggle").textContent = state.theme === "dark" ? "☀️ ライト" : "🌙 ダーク";
+}
+document.getElementById("themeToggle").addEventListener("click", () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  applyTheme();
+  saveState();
+});
+
+// Tabs
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+    if (btn.dataset.tab === "quiz") startQuiz(currentQMode);
+    if (btn.dataset.tab === "cards") renderCard();
+    if (btn.dataset.tab === "docs" && !docsInitialized) initDocs();
+  });
+});
+
+// ==================== 1. 赤シート暗記 ====================
+let sheetFilter = "all";
+const CHAPTERS = [
+  { id: "all", label: "すべて" },
+  { id: "hot", label: "★超頻出のみ" },
+  { id: "14", label: "第14回" },
+  { id: "15", label: "第15回" },
+  { id: "16", label: "第16回" },
+  { id: "17", label: "第17回" },
+  { id: "18", label: "第18回" },
+  { id: "19", label: "第19回(参考)" }
+];
+
+function renderSheetFilters() {
+  const wrap = document.getElementById("sheetFilters");
+  wrap.innerHTML = CHAPTERS.map(c =>
+    `<button class="chip ${sheetFilter === c.id ? 'active' : ''}" data-sf="${c.id}">${c.label}</button>`
+  ).join("");
+  wrap.querySelectorAll(".chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      sheetFilter = btn.dataset.sf;
+      renderSheetFilters();
+      renderSheet();
+    });
+  });
+}
+
+function renderSheet() {
+  const container = document.getElementById("sheetContainer");
+  const filtered = DATA.filter(d => {
+    if (sheetFilter === "all") return true;
+    if (sheetFilter === "hot") return d.level === "hot";
+    return d.ch === sheetFilter;
+  });
+
+  const groups = {};
+  filtered.forEach(d => {
+    if (!groups[d.ch]) groups[d.ch] = { name: d.chName, items: [] };
+    groups[d.ch].items.push(d);
+  });
+
+  container.innerHTML = Object.values(groups).map(g => `
+    <div class="section-card">
+      <div class="section-head">
+        <div class="section-title">${g.name}</div>
+        <span class="tag tag-info">${g.items.length}項目</span>
+      </div>
+      ${g.items.map(item => {
+        const htmlText = item.sheet.replace(/\{\{(.+?)\}\}/g, '<span class="cloze" onclick="this.classList.toggle(\'revealed\')">$1</span>');
+        const tagClass = item.level === "hot" ? "tag-hot" : "tag-next";
+        const isDone = state.mastered.includes(item.id);
+        return `
+          <div class="item-row">
+            <div class="item-meta">
+              <span class="tag ${tagClass}">${item.badge}</span>
+              ${isDone ? '<span class="tag" style="background:var(--success-soft);color:var(--success);">✓ 習得済</span>' : ''}
+            </div>
+            <div class="item-text">${htmlText}</div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `).join("");
+}
+
+document.getElementById("hideAllBtn").addEventListener("click", () => {
+  document.querySelectorAll(".cloze").forEach(el => el.classList.remove("revealed"));
+});
+document.getElementById("showAllBtn").addEventListener("click", () => {
+  document.querySelectorAll(".cloze").forEach(el => el.classList.add("revealed"));
+});
+
+// ==================== 2. 5択クイズ ====================
+let currentQMode = "hot";
+let quizList = [];
+let quizIdx = 0;
+let quizScore = 0;
+let answered = false;
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+document.querySelectorAll("#quizModeControls .chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#quizModeControls .chip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentQMode = btn.dataset.qmode;
+    startQuiz(currentQMode);
+  });
+});
+
+function startQuiz(mode) {
+  let pool = DATA;
+  if (mode === "hot") pool = DATA.filter(d => d.level === "hot");
+  else if (mode === "wrong") pool = DATA.filter(d => state.wrong.includes(d.id));
+  else if (mode !== "all") pool = DATA.filter(d => d.ch === mode);
+
+  quizList = shuffle(pool);
+  quizIdx = 0;
+  quizScore = 0;
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const area = document.getElementById("quizArea");
+  if (quizList.length === 0) {
+    area.innerHTML = `<div class="empty-msg">対象の問題がありません！🎉<br><small>（「間違えた問題だけ」の場合は、現在ミス0です）</small></div>`;
+    return;
+  }
+  if (quizIdx >= quizList.length) {
+    const pct = Math.round((quizScore / quizList.length) * 100);
+    area.innerHTML = `
+      <div class="quiz-box result-card">
+        <div style="font-size:1.1rem; font-weight:800;">クイズ完了！</div>
+        <div class="score-big">${quizScore} / ${quizList.length}（${pct}%）</div>
+        <p style="color:var(--muted); margin-bottom:20px;">
+          ${pct === 100 ? "完璧です！このまま本番も満点いけます🔥" : pct >= 80 ? "かなり仕上がっています！間違えた問題だけ復習しましょう👍" : "もう一度チャレンジして定着させましょう💪"}
+        </p>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn" onclick="startQuiz(currentQMode)">もう1回解く</button>
+          ${state.wrong.length ? `<button class="btn btn-danger" onclick="switchToWrongQuiz()">間違えた問題(${state.wrong.length}問)を復習</button>` : ""}
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  answered = false;
+  const item = quizList[quizIdx];
+  const opts = shuffle(item.opts);
+  const labels = ["ア", "イ", "ウ", "エ", "オ"];
+  const qHtml = item.q.replace("（　）", `<span class="blank-slot" id="blankSlot">　？　</span>`);
+
+  area.innerHTML = `
+    <div class="quiz-box">
+      <div class="quiz-header">
+        <span>${item.chName}</span>
+        <span>第 ${quizIdx + 1} / ${quizList.length} 問</span>
+      </div>
+      <div style="margin-bottom:10px;">
+        <span class="tag ${item.level === 'hot' ? 'tag-hot' : 'tag-next'}">${item.badge}</span>
+      </div>
+      <div class="quiz-q">${qHtml}</div>
+      <div class="options" id="optWrap">
+        ${opts.map((o, i) => `
+          <button class="opt-btn" data-val="${o}">
+            <span class="opt-label">${labels[i]}</span>
+            <span>${o}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="feedback" id="quizFeedback"></div>
+      <div class="quiz-footer">
+        <span style="font-size:0.82rem; color:var(--muted);">現在の正解数: ${quizScore}</span>
+        <button class="btn" id="nextQBtn" style="display:none;">次の問題へ →</button>
+      </div>
+    </div>
+  `;
+
+  document.querySelectorAll("#optWrap .opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (answered) return;
+      answered = true;
+      const chosen = btn.dataset.val;
+      const isOk = chosen === item.ans;
+      document.getElementById("blankSlot").textContent = item.ans;
+
+      document.querySelectorAll("#optWrap .opt-btn").forEach(b => {
+        b.disabled = true;
+        if (b.dataset.val === item.ans) b.classList.add("correct");
+        else if (b === btn && !isOk) b.classList.add("wrong");
+      });
+
+      const fb = document.getElementById("quizFeedback");
+      fb.className = "feedback show " + (isOk ? "ok" : "ng");
+      fb.innerHTML = `<strong>${isOk ? "⭕ 正解！" : "❌ 不正解… 正解は「" + item.ans + "」"}</strong><br>${item.exp}`;
+
+      if (isOk) {
+        quizScore++;
+        state.wrong = state.wrong.filter(id => id !== item.id);
+        if (!state.mastered.includes(item.id)) state.mastered.push(item.id);
+      } else {
+        if (!state.wrong.includes(item.id)) state.wrong.push(item.id);
+      }
+      saveState();
+
+      const nextBtn = document.getElementById("nextQBtn");
+      nextBtn.style.display = "inline-block";
+      nextBtn.onclick = () => { quizIdx++; renderQuizQuestion(); };
+    });
+  });
+}
+
+function switchToWrongQuiz() {
+  document.querySelectorAll("#quizModeControls .chip").forEach(b => {
+    b.classList.toggle("active", b.dataset.qmode === "wrong");
+  });
+  currentQMode = "wrong";
+  startQuiz("wrong");
+}
+
+// ==================== 3. 1問1答フラッシュカード ====================
+let cardMode = "unmastered";
+let cardIdx = 0;
+let cardFlipped = false;
+
+document.querySelectorAll("#cardModeControls .chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#cardModeControls .chip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    cardMode = btn.dataset.cmode;
+    cardIdx = 0;
+    cardFlipped = false;
+    renderCard();
+  });
+});
+
+document.getElementById("resetMasteryBtn").addEventListener("click", () => {
+  if (confirm("習得状況と間違い履歴をリセットしますか？")) {
+    state.mastered = [];
+    state.wrong = [];
+    saveState();
+    cardIdx = 0;
+    renderSheet();
+    renderCard();
+  }
+});
+
+function getCardPool() {
+  if (cardMode === "unmastered") return DATA.filter(d => !state.mastered.includes(d.id));
+  if (cardMode === "hot") return DATA.filter(d => d.level === "hot");
+  return DATA;
+}
+
+function renderCard() {
+  const area = document.getElementById("cardArea");
+  const pool = getCardPool();
+  if (pool.length === 0) {
+    area.innerHTML = `<div class="empty-msg">🎉 すべてのカードを習得しました！<br><small>「すべて」に切り替えるか、5択クイズで仕上げましょう。</small></div>`;
+    return;
+  }
+  if (cardIdx >= pool.length) cardIdx = 0;
+  const item = pool[cardIdx];
+
+  area.innerHTML = `
+    <div style="text-align:center; font-size:0.82rem; color:var(--muted); margin-bottom:6px;">
+      カード ${cardIdx + 1} / ${pool.length}（タップで裏返す）
+    </div>
+    <div class="fc-wrap">
+      <div class="fc-card" id="fcCard">
+        <span class="fc-side-label">${cardFlipped ? "💡 答え" : "❓ 問題"}</span>
+        <span class="fc-chapter">${item.chName.split(" ")[0]}</span>
+        <div class="fc-main">${cardFlipped ? item.cardA : item.cardQ}</div>
+        <div class="fc-sub">${cardFlipped ? item.exp : item.badge}</div>
+      </div>
+    </div>
+    <div class="fc-actions">
+      <button class="btn btn-outline" id="fcStillBtn">💦 まだ（次へ）</button>
+      <button class="btn btn-success" id="fcGotBtn">✅ 覚えた！</button>
+    </div>
+  `;
+
+  document.getElementById("fcCard").addEventListener("click", () => {
+    cardFlipped = !cardFlipped;
+    renderCard();
+  });
+
+  document.getElementById("fcStillBtn").addEventListener("click", () => {
+    state.mastered = state.mastered.filter(id => id !== item.id);
+    saveState();
+    cardFlipped = false;
+    cardIdx = (cardIdx + 1) % pool.length;
+    renderCard();
+  });
+
+  document.getElementById("fcGotBtn").addEventListener("click", () => {
+    if (!state.mastered.includes(item.id)) state.mastered.push(item.id);
+    saveState();
+    cardFlipped = false;
+    if (cardMode !== "unmastered") cardIdx = (cardIdx + 1) % pool.length;
+    renderCard();
+  });
+}
+
+// ==================== 4. 過去問・資料ビューア ====================
+const DOC_GROUPS = [
+  {
+    label: "📄 過去問（後期中間）",
+    items: [
+      { id: "r7", title: "R7 電子工学（飯田）過去問", path: "./pdfs/R7_past.pdf" },
+      { id: "r5", title: "R5 電子工学（飯田）過去問", path: "./pdfs/R5_past.pdf" }
+    ]
+  },
+  {
+    label: "📘 授業資料（第14〜18回）",
+    items: [
+      { id: "s14", title: "第14回：半導体の歴史・製造技術", path: "./pdfs/lec14.pdf" },
+      { id: "s15", title: "第15回：半導体の基礎物性", path: "./pdfs/lec15.pdf" },
+      { id: "s16", title: "第16回：ディスクリート", path: "./pdfs/lec16.pdf" },
+      { id: "s17", title: "第17回：ミックスドシグナル", path: "./pdfs/lec17.pdf" },
+      { id: "s18", title: "第18回：集積回路（IC）", path: "./pdfs/lec18.pdf" }
+    ]
+  }
+];
+
+let docsInitialized = false;
+let currentDocId = "r7";
+
+function initDocs() {
+  docsInitialized = true;
+  renderDocButtons();
+  selectDoc(currentDocId);
+}
+
+function renderDocButtons() {
+  const wrap = document.getElementById("docGroups");
+  wrap.innerHTML = DOC_GROUPS.map(g => `
+    <div class="doc-group-box">
+      <div class="doc-group-label">${g.label}</div>
+      <div class="doc-list">
+        ${g.items.map(item => `
+          <button class="chip ${currentDocId === item.id ? 'active' : ''}" data-docid="${item.id}">${item.title}</button>
+        `).join("")}
+      </div>
+    </div>
+  `).join("");
+
+  wrap.querySelectorAll(".chip").forEach(btn => {
+    btn.addEventListener("click", () => selectDoc(btn.dataset.docid));
+  });
+}
+
+function selectDoc(id) {
+  currentDocId = id;
+  let found = null;
+  DOC_GROUPS.forEach(g => g.items.forEach(item => { if (item.id === id) found = item; }));
+  if (!found) return;
+
+  renderDocButtons();
+  document.getElementById("viewerTitle").textContent = found.title;
+  const encodedPath = encodeURI(found.path);
+  document.getElementById("pdfFrame").src = encodedPath;
+  document.getElementById("openNewTabBtn").href = encodedPath;
+}
+
+document.getElementById("toggleExpandBtn").addEventListener("click", () => {
+  const frame = document.getElementById("pdfFrame");
+  const expanded = frame.classList.toggle("expanded");
+  document.getElementById("toggleExpandBtn").textContent = expanded ? "↕ 標準の高さに戻す" : "↕ 高さを広げる";
+});
+
+// Init
+applyTheme();
+updateMasteryUI();
+renderSheetFilters();
+renderSheet();
+</script>
+</body>
+</html>
