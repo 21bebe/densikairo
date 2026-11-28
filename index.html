@@ -1126,6 +1126,9 @@ function renderQuizQuestion() {
           </button>
         `).join("")}
       </div>
+      <div style="margin-top:10px;">
+        <button class="btn btn-outline" id="idkBtn" style="width:100%; border-style:dashed; color:var(--muted);">🤔 わからない（答えを見る）</button>
+      </div>
       <div class="feedback" id="quizFeedback"></div>
       <div class="quiz-footer">
         <span style="font-size:0.82rem; color:var(--muted);">現在の正解数: ${quizScore}</span>
@@ -1134,38 +1137,48 @@ function renderQuizQuestion() {
     </div>
   `;
 
-  document.querySelectorAll("#optWrap .opt-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      if (answered) return;
-      answered = true;
-      const chosen = btn.dataset.val;
-      const isOk = chosen === item.ans;
-      document.getElementById("blankSlot").textContent = item.ans;
+  const finishQuestion = (chosenBtn, isIdk) => {
+    if (answered) return;
+    answered = true;
+    const isOk = !isIdk && chosenBtn && chosenBtn.dataset.val === item.ans;
+    document.getElementById("blankSlot").textContent = item.ans;
 
-      document.querySelectorAll("#optWrap .opt-btn").forEach(b => {
-        b.disabled = true;
-        if (b.dataset.val === item.ans) b.classList.add("correct");
-        else if (b === btn && !isOk) b.classList.add("wrong");
-      });
-
-      const fb = document.getElementById("quizFeedback");
-      fb.className = "feedback show " + (isOk ? "ok" : "ng");
-      fb.innerHTML = `<strong>${isOk ? "⭕ 正解！" : "❌ 不正解… 正解は「" + item.ans + "」"}</strong><br>${item.exp}`;
-
-      if (isOk) {
-        quizScore++;
-        state.wrong = state.wrong.filter(id => id !== item.id);
-        if (!state.mastered.includes(item.id)) state.mastered.push(item.id);
-      } else {
-        if (!state.wrong.includes(item.id)) state.wrong.push(item.id);
-      }
-      saveState();
-
-      const nextBtn = document.getElementById("nextQBtn");
-      nextBtn.style.display = "inline-block";
-      nextBtn.onclick = () => { quizIdx++; renderQuizQuestion(); };
+    document.querySelectorAll("#optWrap .opt-btn").forEach(b => {
+      b.disabled = true;
+      if (b.dataset.val === item.ans) b.classList.add("correct");
+      else if (b === chosenBtn && !isOk) b.classList.add("wrong");
     });
+
+    const idkBtn = document.getElementById("idkBtn");
+    if (idkBtn) idkBtn.style.display = "none";
+
+    const fb = document.getElementById("quizFeedback");
+    fb.className = "feedback show " + (isOk ? "ok" : "ng");
+    const head = isOk
+      ? "⭕ 正解！"
+      : isIdk
+        ? `🤔 わからない → 正解は「${item.ans}」`
+        : `❌ 不正解… 正解は「${item.ans}」`;
+    fb.innerHTML = `<strong>${head}</strong><br>${item.exp}`;
+
+    if (isOk) {
+      quizScore++;
+      state.wrong = state.wrong.filter(id => id !== item.id);
+      if (!state.mastered.includes(item.id)) state.mastered.push(item.id);
+    } else {
+      if (!state.wrong.includes(item.id)) state.wrong.push(item.id);
+    }
+    saveState();
+
+    const nextBtn = document.getElementById("nextQBtn");
+    nextBtn.style.display = "inline-block";
+    nextBtn.onclick = () => { quizIdx++; renderQuizQuestion(); };
+  };
+
+  document.querySelectorAll("#optWrap .opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => finishQuestion(btn, false));
   });
+  document.getElementById("idkBtn").addEventListener("click", () => finishQuestion(null, true));
 }
 
 function switchToWrongQuiz() {
